@@ -9,8 +9,11 @@
   <meta property="og:description" content="Luxury stays on the Alexandria Corniche: elegant rooms, spa, restaurant and Mediterranean views.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://astroelaa.github.io/Alex-Celefi-Hotel/">
-  <meta property="og:image" content="https://astroelaa.github.io/Alex-Celefi-Hotel/logo.jpg">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1200&auto=format&fit=crop">
   <link rel="icon" href="logo.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
@@ -26,21 +29,51 @@
       <a href="aboutpage.html">About</a>
       <a href="gallery.html">Gallery</a>
       <a href="contact.html">Contact</a>
-      <a href="register.html">Book a Room</a>
+      <a class="reserve-btn" href="register.html">Reserve</a>
     </nav>
   </header>
 
   <main class="container">
-    <section class="hero reveal">
-      <img class="hero-logo" src="logo.jpg" alt="Alexandria Celefi Hotel logo">
+    <section class="hero">
+      <p class="eyebrow">Alexandria, Egypt</p>
       <p class="hero-date" id="currentDate"></p>
       <h1>Welcome to Alexandria Celefi Hotel</h1>
       <p class="lead">Experience timeless elegance and Mediterranean charm in the heart of Alexandria. Where every stay becomes a cherished memory.</p>
       <div class="button-row">
-        <a class="btn btn-solid" href="register.html">Book a Room</a>
-        <a class="btn" href="aboutpage.html">About Us</a>
+        <a class="btn btn-solid" href="register.html">Reserve Your Stay</a>
         <a class="btn" href="gallery.html">View Gallery</a>
-        <a class="btn" href="contact.html">Contact Us</a>
+      </div>
+    </section>
+
+    <form class="booking-bar reveal" action="register.html" method="get" aria-label="Check availability">
+      <div class="field">
+        <label for="barCheckIn">Arrival</label>
+        <input type="date" id="barCheckIn" name="checkIn" required>
+      </div>
+      <div class="field">
+        <label for="barCheckOut">Departure</label>
+        <input type="date" id="barCheckOut" name="checkOut" required>
+      </div>
+      <div class="field">
+        <label for="barGuests">Guests</label>
+        <select id="barGuests" name="guests">
+          <option value="1">1 Guest</option>
+          <option value="2" selected>2 Guests</option>
+          <option value="3">3 Guests</option>
+          <option value="4">4 Guests</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-solid check-btn" aria-label="Check availability">Check Availability</button>
+    </form>
+
+    <section class="experience reveal" aria-labelledby="experience-heading">
+      <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=1600&auto=format&fit=crop" alt="Resort swimming pool surrounded by palm trees">
+      <div>
+        <p class="eyebrow">The experience</p>
+        <h2 id="experience-heading">Calm Above the Mediterranean</h2>
+        <p class="lead">Mornings begin with sea light over the Corniche. Days unfold between the pool, the spa and the old city, and evenings return to quiet rooms, warm service and dinner by the water.</p>
+        <p>From the Bibliotheca Alexandrina to Qaitbay Citadel, the landmarks of Alexandria are minutes away, yet inside the hotel everything slows down.</p>
+        <a class="btn btn-dark" href="aboutpage.html">Our Story</a>
       </div>
     </section>
 
@@ -52,44 +85,29 @@
       </div>
       <div class="room-grid">
         <article class="room-card reveal">
-          <img src="room.jpg" alt="Standard room with a comfortable bed">
+          <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?q=80&w=1400&auto=format&fit=crop" alt="Standard hotel room with a comfortable bed">
           <div class="room-body">
             <h3>Standard Room</h3>
-            <p class="room-price">$120 <span>per night</span></p>
-            <ul class="feature-list">
-              <li>Queen bed, sleeps 2</li>
-              <li>Free high-speed wifi</li>
-              <li>Air conditioning and smart TV</li>
-              <li>En-suite bathroom</li>
-            </ul>
+            <p class="room-price">$120 <span>per night · sleeps 2</span></p>
+            <ul class="feature-list"><li>Queen bed</li><li>Free high-speed wifi</li><li>Air conditioning and smart TV</li><li>En-suite bathroom</li></ul>
             <a class="btn btn-dark" href="register.html">Book Standard</a>
           </div>
         </article>
         <article class="room-card reveal">
-          <img src="roomfancy.jpg" alt="Deluxe room with elegant furnishings">
+          <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=1400&auto=format&fit=crop" alt="Deluxe hotel room with elegant furnishings">
           <div class="room-body">
             <h3>Deluxe Room</h3>
-            <p class="room-price">$200 <span>per night</span></p>
-            <ul class="feature-list">
-              <li>King bed, sleeps 3</li>
-              <li>Sea-facing balcony</li>
-              <li>Breakfast included</li>
-              <li>Rain shower and minibar</li>
-            </ul>
+            <p class="room-price">$200 <span>per night · sleeps 3</span></p>
+            <ul class="feature-list"><li>King bed</li><li>Sea-facing balcony</li><li>Breakfast included</li><li>Rain shower and minibar</li></ul>
             <a class="btn btn-dark" href="register.html">Book Deluxe</a>
           </div>
         </article>
         <article class="room-card reveal">
-          <img src="roomfancy.jpg" alt="Luxury suite with premium furnishings">
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1400&auto=format&fit=crop" alt="Luxury suite with a sea view">
           <div class="room-body">
             <h3>Suite</h3>
-            <p class="room-price">$350 <span>per night</span></p>
-            <ul class="feature-list">
-              <li>Separate living room, sleeps 4</li>
-              <li>Panoramic Mediterranean view</li>
-              <li>Breakfast and spa access included</li>
-              <li>Private check-in and late check-out</li>
-            </ul>
+            <p class="room-price">$350 <span>per night · sleeps 4</span></p>
+            <ul class="feature-list"><li>Separate living room</li><li>Panoramic Mediterranean view</li><li>Breakfast and spa access included</li><li>Private check-in and late check-out</li></ul>
             <a class="btn btn-dark" href="register.html">Book Suite</a>
           </div>
         </article>
@@ -97,10 +115,7 @@
     </section>
 
     <section aria-labelledby="amenities-heading">
-      <div class="section-heading reveal">
-        <p class="eyebrow">Hotel facilities</p>
-        <h2 id="amenities-heading">Amenities</h2>
-      </div>
+      <div class="section-heading reveal"><p class="eyebrow">Hotel facilities</p><h2 id="amenities-heading">Amenities</h2></div>
       <div class="amenity-grid">
         <div class="amenity-card reveal"><h3>Swimming Pool</h3><p>An outdoor pool overlooking the Mediterranean, open daily from sunrise to sunset.</p></div>
         <div class="amenity-card reveal"><h3>Spa and Wellness</h3><p>Massage, sauna and relaxation treatments designed to restore body and mind.</p></div>
@@ -111,48 +126,21 @@
       </div>
     </section>
 
-    <section aria-labelledby="offers-heading">
-      <div class="section-heading reveal">
-        <p class="eyebrow">Special offers</p>
-        <h2 id="offers-heading">Offers for Every Stay</h2>
-      </div>
-      <div class="explore-grid">
-        <div class="explore-card reveal">
-          <h3>Weekend Escape</h3>
-          <p>Stay two weekend nights and enjoy a complimentary breakfast and late check-out on Sunday.</p>
-          <a class="btn btn-dark" href="register.html">Book the offer</a>
-        </div>
-        <div class="explore-card reveal">
-          <h3>Honeymoon Package</h3>
-          <p>A suite with sea view, in-room flowers, a private dinner and a couples spa session.</p>
-          <a class="btn btn-dark" href="register.html">Book the offer</a>
-        </div>
-        <div class="explore-card reveal">
-          <h3>Long Stay</h3>
-          <p>Stay seven nights or more and save on every night, with laundry service included.</p>
-          <a class="btn btn-dark" href="register.html">Book the offer</a>
-        </div>
+    <section aria-labelledby="testimonials-heading">
+      <div class="section-heading reveal"><p class="eyebrow">Guest book</p><h2 id="testimonials-heading">What Our Guests Say</h2></div>
+      <div class="testimonial-grid">
+        <div class="testimonial-card reveal"><blockquote>"The sea view from our suite was unforgettable, and the staff treated us like family from the first minute."</blockquote><cite>Mariam S., Cairo</cite></div>
+        <div class="testimonial-card reveal"><blockquote>"Elegant rooms, an excellent breakfast and the Corniche right outside the door. We will be back."</blockquote><cite>Daniel K., Berlin</cite></div>
+        <div class="testimonial-card reveal"><blockquote>"Quiet, comfortable and beautifully kept. The spa after a day in the city was exactly what we needed."</blockquote><cite>Yasmin A., Alexandria</cite></div>
       </div>
     </section>
 
-    <section aria-labelledby="testimonials-heading">
-      <div class="section-heading reveal">
-        <p class="eyebrow">Guest book</p>
-        <h2 id="testimonials-heading">What Our Guests Say</h2>
-      </div>
-      <div class="testimonial-grid">
-        <div class="testimonial-card reveal">
-          <blockquote>"The sea view from our suite was unforgettable, and the staff treated us like family from the first minute."</blockquote>
-          <cite>Mariam S., Cairo</cite>
-        </div>
-        <div class="testimonial-card reveal">
-          <blockquote>"Elegant rooms, an excellent breakfast and the Corniche right outside the door. We will be back."</blockquote>
-          <cite>Daniel K., Berlin</cite>
-        </div>
-        <div class="testimonial-card reveal">
-          <blockquote>"Quiet, comfortable and beautifully kept. The spa after a day in the city was exactly what we needed."</blockquote>
-          <cite>Yasmin A., Alexandria</cite>
-        </div>
+    <section aria-labelledby="offers-heading">
+      <div class="section-heading reveal"><p class="eyebrow">Special offers</p><h2 id="offers-heading">Offers for Every Stay</h2></div>
+      <div class="explore-grid">
+        <div class="explore-card reveal"><h3>Weekend Escape</h3><p>Stay two weekend nights and enjoy a complimentary breakfast and late check-out on Sunday.</p><a class="btn btn-dark" href="register.html">Book the offer</a></div>
+        <div class="explore-card reveal"><h3>Honeymoon Package</h3><p>A suite with sea view, in-room flowers, a private dinner and a couples spa session.</p><a class="btn btn-dark" href="register.html">Book the offer</a></div>
+        <div class="explore-card reveal"><h3>Long Stay</h3><p>Stay seven nights or more and save on every night, with laundry service included.</p><a class="btn btn-dark" href="register.html">Book the offer</a></div>
       </div>
     </section>
 
@@ -163,22 +151,25 @@
         <p class="lead">123 Corniche Road, Alexandria, Egypt - on the Mediterranean waterfront, minutes from the Bibliotheca Alexandrina and Qaitbay Citadel.</p>
       </div>
       <div class="card reveal">
-        <iframe title="Map of Alexandria Celefi Hotel location" src="https://www.openstreetmap.org/export/embed.html?bbox=29.8550%2C31.1850%2C29.9650%2C31.2350&amp;layer=mapnik&amp;marker=31.2089%2C29.9092" style="width:100%;height:360px;border:0;border-radius:10px;" loading="lazy"></iframe>
+        <iframe title="Map of Alexandria Celefi Hotel location" src="https://www.openstreetmap.org/export/embed.html?bbox=29.8550%2C31.1850%2C29.9650%2C31.2350&amp;layer=mapnik&amp;marker=31.2089%2C29.9092" style="width:100%;height:360px;border:0;border-radius:4px;" loading="lazy"></iframe>
         <p class="center"><a href="https://www.openstreetmap.org/?mlat=31.2089&amp;mlon=29.9092#map=14/31.2089/29.9092" target="_blank" rel="noopener">Open the map in a new tab</a></p>
+      </div>
+      <div class="button-row reveal">
+        <a class="btn btn-solid" href="register.html">Reserve Your Stay</a>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <p class="footer-name">Alexandria Celefi Hotel</p>
-    <p>123 Corniche Road, Alexandria, Egypt</p>
-    <p><a href="contact.html">Contact us</a> | <a href="register.html">Book a room</a></p>
+    <p>123 Corniche Road<br>Alexandria, Egypt</p>
+    <p><a href="aboutpage.html">About</a><br><a href="gallery.html">Gallery</a><br><a href="contact.html">Contact</a></p>
+    <p><a href="register.html">Reserve</a><br><a href="tel:+2031234567">+20 3 123 4567</a><br><a href="mailto:info@alexcelefi.com">info@alexcelefi.com</a></p>
   </footer>
 
   <script>
     var options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-    document.getElementById('currentDate').textContent =
-      new Date().toLocaleDateString('en-US', options);
+    document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', options);
   </script>
 </body>
 </html>
