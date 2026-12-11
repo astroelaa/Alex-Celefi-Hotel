@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+Sitemap: https://astroelaa.github.io/Alex-Celefi-Hotel/sitemap.xml
