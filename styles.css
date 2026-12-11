@@ -1338,3 +1338,8 @@ h3 { font-size: 1.08rem; }
 .reserve-btn { padding: 7px 16px; font-size: 0.76rem; }
 .room-card, .amenity-card, .gallery-item { border: none; border-top: none; border-left: none; box-shadow: 0 10px 30px rgba(10, 25, 45, 0.10); }
 @media (max-width: 768px) { main section { padding-top: 56px; padding-bottom: 56px; } .hero { min-height: min(72vh, 540px); } main section:has(.testimonial-card), main section:has(.explore-card) { padding-left: 20px; padding-right: 20px; } }
+
+/* Navbar with full page links: wrap gracefully, never clip */
+.navbar { flex-wrap: wrap; row-gap: 6px; padding-top: 8px; padding-bottom: 8px; }
+.nav-links { flex-wrap: wrap; justify-content: flex-end; row-gap: 6px; }
+@media (max-width: 1100px) { .nav-links { gap: 14px; } .nav-links a { font-size: 0.72rem; letter-spacing: 0.07em; } }
