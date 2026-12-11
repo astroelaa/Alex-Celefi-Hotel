@@ -1,44 +1,68 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
- 
-    <title>About Alexandria Celefi Hotel</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 0;
-            color: #333;
-        }
-        .navbar {
-            background-color: #333;
-            color: white;
-            padding: 15px;
-            text-align: center;
-        }
-        .about-content {
-            padding: 20px;
-            text-align: center;
-        }
-        footer {
-            background-color: #333;
-            color: white;
-            text-align: center;
-            padding: 10px 0;
-            position: fixed;
-            bottom: 0;
-            width: 100%;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Alexandria Celefi Hotel</title>
+  <meta name="description" content="About Alexandria Celefi Hotel: our story, heritage and commitment to luxury hospitality on the Alexandria Corniche in Egypt.">
+  <meta property="og:title" content="About Alexandria Celefi Hotel">
+  <meta property="og:description" content="A landmark of elegance on the Mediterranean, blending classic architecture with modern comfort.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://astroelaa.github.io/Alex-Celefi-Hotel/aboutpage.html">
+  <meta property="og:image" content="https://astroelaa.github.io/Alex-Celefi-Hotel/logo.jpg">
+  <link rel="icon" href="logo.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-    <div class="navbar">
-        <h1>About Alexandria Celefi Hotel</h1>
-    </div>
-    <div class="about-content">
-        <p>Alexandria Celefi Hotel offers luxurious rooms, stunning views, and world-class service. Located in the heart of Alexandria, we provide the ultimate experience.</p>
-        <a href="index.html">Back to Home</a>
-    </div>
-    <footer>&copy; 2024 Alexandria Celefi Hotel</footer>
+  <header class="navbar">
+    <a class="brand" href="index.html" aria-label="Alexandria Celefi Hotel home">
+      <img class="brand-logo" src="logo.jpg" alt="Alexandria Celefi Hotel logo">
+      <span>Alexandria Celefi Hotel</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">&#9776;</button>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="aboutpage.html">About</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+      <a href="register.html">Book a Room</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card reveal">
+      <img class="page-logo" src="logo.jpg" alt="Alexandria Celefi Hotel logo">
+      <p class="eyebrow center">Our story</p>
+      <h1 class="center">About Alexandria Celefi Hotel</h1>
+      <p class="lead center">A landmark of elegance on the Mediterranean</p>
+      <p>Welcome to Alexandria Celefi Hotel, where timeless elegance meets modern comfort. Located in the heart of Alexandria, Egypt, our hotel offers breathtaking views of the Mediterranean Sea and easy access to the city's rich historical landmarks.</p>
+      <p>Since our establishment, we have been committed to providing our guests with an unforgettable experience. Our luxurious rooms and suites are designed with your comfort in mind, featuring premium amenities and stunning decor that reflects the grandeur of Alexandria's heritage.</p>
+      <p>Whether you are here for business or leisure, our dedicated staff is here to ensure your stay is nothing short of exceptional. From our world-class dining options to our relaxing spa services, every detail has been carefully crafted to exceed your expectations.</p>
+      <p>We invite you to experience the perfect blend of classic architecture and contemporary luxury at Alexandria Celefi Hotel - where every moment is a celebration of hospitality.</p>
+    </section>
+
+    <section class="card reveal" aria-labelledby="policies-heading">
+      <p class="eyebrow">Good to know</p>
+      <h2 id="policies-heading">Hotel Policies</h2>
+      <ul class="contact-list">
+        <li><strong>Check-in</strong> From 14:00. Early check-in is subject to availability; please contact us in advance.</li>
+        <li><strong>Check-out</strong> Until 12:00. Late check-out can be arranged at reception, subject to availability.</li>
+        <li><strong>Cancellation</strong> Free cancellation up to 48 hours before the check-in date. Cancellations within 48 hours may be charged the first night.</li>
+        <li><strong>Children</strong> Children of all ages are welcome; extra beds are available on request.</li>
+        <li><strong>Pets</strong> Pets are not permitted, with the exception of registered assistance animals.</li>
+      </ul>
+      <div class="button-row">
+        <a class="btn btn-dark" href="register.html">Book a Room</a>
+        <a class="btn btn-dark" href="contact.html">Contact Us</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer-name">Alexandria Celefi Hotel</p>
+    <p>123 Corniche Road, Alexandria, Egypt</p>
+    <p><a href="contact.html">Contact us</a> | <a href="register.html">Book a room</a></p>
+  </footer>
 </body>
 </html>
