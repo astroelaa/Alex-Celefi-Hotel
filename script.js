@@ -639,3 +639,48 @@ document.addEventListener("DOMContentLoaded", function () {
       .catch(function (e) { msg.textContent = "Demo mode: transaction noted locally only (" + e.message + ")."; localStorage.setItem("celefi_crypto_tx", tx); });
   });
 });
+
+/* Refined reviews: gold stars and star-rating selector */
+document.addEventListener("DOMContentLoaded", function () {
+  var list = document.getElementById("reviewsList");
+  if (!list) return;
+  var section = list.closest("section");
+  if (section) section.id = "reviews";
+  function decorate() {
+    list.querySelectorAll("article").forEach(function (card) {
+      if (card.querySelector(".review-stars")) return;
+      var match = card.textContent.match(/(\d)\s*\/\s*5/);
+      var rating = match ? Math.max(1, Math.min(5, Number(match[1]))) : 5;
+      var stars = document.createElement("div");
+      stars.className = "review-stars";
+      stars.setAttribute("aria-label", rating + " out of 5 stars");
+      stars.textContent = "\u2605".repeat(rating) + "\u2606".repeat(5 - rating);
+      card.insertBefore(stars, card.firstChild);
+    });
+  }
+  decorate();
+  new MutationObserver(decorate).observe(list, { childList: true });
+  var select = document.getElementById("reviewRating");
+  if (select && !document.querySelector(".star-rating")) {
+    var wrap = document.createElement("div");
+    wrap.className = "star-rating";
+    wrap.setAttribute("role", "radiogroup");
+    wrap.setAttribute("aria-label", "Your rating");
+    for (var i = 1; i <= 5; i++) {
+      (function (value) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = "\u2605";
+        b.setAttribute("aria-label", value + " star" + (value > 1 ? "s" : ""));
+        b.addEventListener("click", function () { select.value = String(value); paint(); });
+        wrap.appendChild(b);
+      })(i);
+    }
+    function paint() {
+      wrap.querySelectorAll("button").forEach(function (b, idx) { b.classList.toggle("on", idx < Number(select.value)); });
+    }
+    select.style.display = "none";
+    select.parentNode.insertBefore(wrap, select);
+    paint();
+  }
+});
