@@ -170,3 +170,42 @@ Professional hotel photography is served from the Unsplash CDN (https://unsplash
 - Spa: https://images.unsplash.com/photo-1544161515-4ab6ce6db874
 
 The hotel logo (logo.jpg) and the original room photographs (room.jpg, roomfancy.jpg) are kept in the repository root.
+
+## Pages
+
+| Page | Purpose |
+|---|---|
+| `index.html` | Home: hero, booking bar, experience, rooms, amenities, testimonials, offers, location, reviews |
+| `rooms.html` | All room types with images, size, capacity, amenities, prices and book buttons |
+| `dining.html` | Restaurant, breakfast terrace and lounge/bar with hours |
+| `offers.html` | Special offers with terms |
+| `aboutpage.html` | About the hotel and policies |
+| `gallery.html` | Photography gallery with lightbox |
+| `contact.html` | Contact details and FAQ |
+| `register.html` | Booking form and checkout (card or crypto) |
+| `login.html` / `signup.html` | Guest account login and sign-up |
+| `account.html` | Profile, my bookings, checkout and logout (redirects to login when signed out) |
+| `admin.html` | Admin dashboard (token protected) |
+
+## Accounts and auth
+
+- Database: `users` table (id, full_name, email unique, password_hash, role guest/admin, created_at); `bookings.user_id` links a booking to a signed-in user.
+- API (`backend/features.js`): `POST /api/auth/signup`, `POST /api/auth/login` (bcrypt password hashing, JWT signed with `JWT_SECRET`), `GET /api/auth/me` with a Bearer token, `PATCH /api/bookings/:reference/link` to link a booking to the signed-in user.
+- Front end stores the token in localStorage; the navbar shows Login/Sign up or Account/Logout depending on state. When the API is unreachable, a clearly labelled demo mode stores accounts in the browser with passwords kept only as SHA-256 hashes, never plain text.
+
+## Reviews and newsletter
+
+- `reviews` table with `GET /api/reviews` and `POST /api/reviews`; the home page shows a reviews section with a posting form (demo-store fallback).
+- `newsletter_subscribers` table with `POST /api/newsletter`; every footer has a newsletter form (demo-store fallback).
+
+## Booking chatbot
+
+A floating glass chat button on every page opens a booking-help panel with quick replies (Book a room, Room prices, Check-in times, Offers, Location), a typing indicator and a guided booking flow: check-in, check-out, guests and room type, with nights and total computed from room prices (Standard 120, Deluxe 200, Suite 350 USD), then a button to continue to `register.html` prefilled via query parameters. FAQ answers cover prices, check-in 14:00 / check-out 12:00, 48-hour cancellation, breakfast, parking, wifi and the Alexandria location. `POST /api/chat` answers from the same knowledge base and calls an LLM provider only when `LLM_API_KEY` is set (optional `LLM_API_URL`, `LLM_MODEL`); no keys are in code, and the front end works standalone when the API is unreachable.
+
+## Payments and blockchain
+
+- `payments` table: id, booking_id FK, provider (`stripe`/`crypto`), amount, currency, status (`pending`/`paid`/`failed`/`refunded`), provider_reference, tx_hash, created_at.
+- Card: `POST /api/payments/stripe/create-checkout-session` creates a Stripe Checkout session using `STRIPE_SECRET_KEY` (success/cancel URLs from `SITE_URL`); `POST /api/payments/stripe/webhook` verifies the signature with `STRIPE_WEBHOOK_SECRET` and marks the payment paid and the booking confirmed. Without keys, both return HTTP 501 with a clear message - never a fake success.
+- Crypto: `GET /api/payments/crypto/info` returns the wallet address and network from `CRYPTO_WALLET_ADDRESS` / `CRYPTO_NETWORK` (for example Ethereum/USDT); `POST /api/payments/crypto/submit` records a transaction hash for a booking as pending verification. The checkout section shows the address with a copy button and a tx hash input.
+- Front end: the checkout section on the booking/account flow offers Card (Stripe) or Crypto with an order summary, and shows a demo-mode message when the backend or keys are unavailable. No real keys or wallet addresses are in code.
+- Test mode: create a Stripe account, use test keys (`sk_test_...`) in `.env`, forward webhooks with the Stripe CLI (`stripe listen --forward-to localhost:3000/api/payments/stripe/webhook`), and pay with test card 4242 4242 4242 4242. Live payments need the hotel's own Stripe account and crypto wallet, set only through environment variables.
