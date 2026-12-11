@@ -1430,3 +1430,8 @@ main > section:first-child { padding-top: 40px; }
 #confirmation, .price-summary, #priceSummary, #availabilityMessage { font-weight: 400; font-size: 14px; line-height: 1.65; padding: 16px 20px; }
 #confirmation strong { font-weight: 600; }
 .my-booking { font-size: 14px; font-weight: 400; }
+
+.bg-section .section-head p, .bg-section .container > .section-head p { color: #f3ead8 !important; }
+.bg-section .explore-card p, .bg-section .card p, .bg-section article p { color: #33404d; }
+
+
