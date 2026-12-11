@@ -1437,3 +1437,16 @@ main > section:first-child { padding-top: 40px; }
 
 section:has(.explore-card) .section-heading p:not(.eyebrow) { color: #f3ead8 !important; }
 section:has(>.explore-grid)>.section-heading>p:not(.eyebrow){color:#f3ead8!important;}
+
+/* Polish: amenities, lightbox, reveal */
+.amenity-card, .amenities-grid > div, .amenities > div { padding: 20px 18px; border: none; box-shadow: 0 8px 28px rgba(16,34,47,.06); border-radius: 14px; }
+.amenity-card h3, .amenities-grid h3, .amenities h3 { font-size: 16px; font-weight: 500; letter-spacing: .02em; margin: 10px 0 6px; }
+.amenity-card p, .amenities-grid p, .amenities p { font-size: 13.5px; line-height: 1.6; color: #5d6d7a; }
+.amenity-icon, .amenities-grid svg, .amenities svg, .amenity-card svg { width: 20px; height: 20px; font-size: 20px; }
+.lightbox img, #lightbox img, .lightbox-content img { border: none !important; outline: none; box-shadow: 0 24px 70px rgba(0,0,0,.45); border-radius: 12px; }
+.reveal { transition: opacity .45s ease, transform .45s ease; transform: translateY(10px); animation: revealFallback .01s ease 1.4s forwards; }
+.reveal.visible, .reveal.in-view, .reveal.shown { opacity: 1 !important; transform: none; }
+@keyframes revealFallback { to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { transition: none; animation: none; opacity: 1 !important; transform: none; }
+}
