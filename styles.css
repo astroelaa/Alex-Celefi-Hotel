@@ -1271,3 +1271,11 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.2; }
   .nav-links a { font-size: 0.82rem; letter-spacing: 0.08em; }
   .reserve-btn { padding: 8px 16px; }
 }
+
+/* Glass cards over photography for testimonials and offers */
+main section:has(.testimonial-card), main section:has(.explore-card) { border-radius: 20px; padding-left: 40px; padding-right: 40px; background-size: cover; background-position: center; box-shadow: 0 24px 60px rgba(10, 25, 45, 0.22); }
+main section:has(.testimonial-card) { background-image: linear-gradient(rgba(10, 25, 45, 0.62), rgba(10, 25, 45, 0.62)), url("https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=1600&auto=format&fit=crop"); }
+main section:has(.explore-card) { background-image: linear-gradient(rgba(10, 25, 45, 0.58), rgba(10, 25, 45, 0.58)), url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1600&auto=format&fit=crop"); }
+main section:has(.testimonial-card) h2, main section:has(.explore-card) h2 { color: #ffffff; }
+main section:has(.testimonial-card) .eyebrow, main section:has(.explore-card) .eyebrow { color: #e8c97a; }
+@media (max-width: 768px) { main section:has(.testimonial-card), main section:has(.explore-card) { padding-left: 20px; padding-right: 20px; border-radius: 14px; } }
