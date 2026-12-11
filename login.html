@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Alexandria Celefi Hotel</title>
+<meta name="description" content="Log in to your Alexandria Celefi Hotel account.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="navbar"><a class="brand" href="index.html"><img class="brand-logo" src="logo.jpg" alt="Alexandria Celefi Hotel logo">Alexandria Celefi Hotel</a><button class="menu-toggle" aria-label="Toggle navigation">Menu</button><nav class="nav-links" aria-label="Main navigation"><a href="index.html">Home</a><a href="aboutpage.html">About</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a><a class="reserve-btn" href="register.html">Reserve</a></nav></header>
+<main class="container">
+<section>
+<div class="auth-card reveal">
+<div class="section-heading"><p class="eyebrow">Welcome back</p><h2>Login</h2></div>
+<form id="login-form">
+<label for="loginEmail">Email</label>
+<input id="loginEmail" type="email" required autocomplete="email" placeholder="you@example.com">
+<label for="loginPassword">Password</label>
+<input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Your password">
+<p id="authError" role="alert"></p>
+<button class="btn" type="submit" style="width:100%">Log in</button>
+</form>
+<p style="text-align:center">New to Celefi? <a href="signup.html">Create an account</a></p>
+<p style="text-align:center;font-size:.85rem">When the hotel API is unreachable, login works in clearly labelled demo mode in this browser.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer"><p class="footer-name">Alexandria Celefi Hotel</p><p>123 Corniche Road, Alexandria, Egypt</p><nav aria-label="Footer"><a href="rooms.html">Rooms</a> <a href="dining.html">Dining</a> <a href="offers.html">Offers</a> <a href="contact.html">Contact</a> <a href="signup.html">Sign up</a></nav></footer>
+<script src="script.js"></script>
+</body>
+</html>
