@@ -1,70 +1,84 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <title>Contact Alexandria celefi  Hotel</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 0;
-        }
-
-        .navbar {
-            background-color: #333;
-            color: white;
-            padding: 15px 20px;
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-        }
-
-        .navbar h1 {
-            margin: 0;
-            font-size: 24px;
-        }
-
-        .navbar img {
-            height: 50px;
-            border-radius: 50%;
-        }
-
-        .contact-content {
-            padding: 20px;
-            text-align: center;
-        }
-
-        footer {
-            background-color: #333;
-            color: white;
-            padding: 10px 0;
-            width: 100%;
-            text-align: center;
-            position: fixed;
-            bottom: 0;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Alexandria Celefi Hotel</title>
+  <meta name="description" content="Contact Alexandria Celefi Hotel in Alexandria, Egypt: address, phone, email, reception hours and frequently asked questions.">
+  <meta property="og:title" content="Contact Alexandria Celefi Hotel">
+  <meta property="og:description" content="Reach our reception team day or night on the Alexandria Corniche.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://astroelaa.github.io/Alex-Celefi-Hotel/contact.html">
+  <meta property="og:image" content="https://astroelaa.github.io/Alex-Celefi-Hotel/logo.jpg">
+  <link rel="icon" href="logo.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-    <div class="navbar">
-        <h1>Alexandria Hotel</h1>
-        <img src="images/logo.jpg" alt="Hotel Logo">
-    </div>
+  <header class="navbar">
+    <a class="brand" href="index.html" aria-label="Alexandria Celefi Hotel home">
+      <img class="brand-logo" src="logo.jpg" alt="Alexandria Celefi Hotel logo">
+      <span>Alexandria Celefi Hotel</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">&#9776;</button>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="aboutpage.html">About</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+      <a href="register.html">Book a Room</a>
+    </nav>
+  </header>
 
-    <div class="contact-content">
-        <h2>Contact Us</h2>
-        <p>Email: contact@alexandriacelefihotel.com</p>
-        <p>Phone: +20 123 456 789</p>
-        <p>Address: Alexandria, Egypt</p>
-        <a href="index.html">Back to Home</a>
-    </div>
+  <main class="container">
+    <section class="card reveal">
+      <img class="page-logo" src="logo.jpg" alt="Alexandria Celefi Hotel logo">
+      <p class="eyebrow center">We are here to help</p>
+      <h1 class="center">Contact Us</h1>
+      <p class="lead center">We would love to hear from you</p>
+      <ul class="contact-list">
+        <li><strong>Address</strong>123 Corniche Road, Alexandria, Egypt</li>
+        <li><strong>Phone</strong><a href="tel:+2031234567">+20 3 123 4567</a></li>
+        <li><strong>Mobile / WhatsApp</strong><a href="tel:+201012345678">+20 10 1234 5678</a></li>
+        <li><strong>Email</strong><a href="mailto:info@alexcelefi.com">info@alexcelefi.com</a></li>
+        <li><strong>Reception Hours</strong>24 hours, 7 days a week</li>
+        <li><strong>Check-in / Check-out</strong>Check-in from 2:00 PM | Check-out until 12:00 PM</li>
+        <li><strong>Location</strong><a href="https://maps.google.com/?q=Alexandria+Corniche+Egypt" target="_blank" rel="noopener">View on Google Maps</a></li>
+      </ul>
+    </section>
 
-    <footer>
-        &copy; 2024 Alexandria celefi Hotel. All Rights Reserved.
-    </footer>
+    <section aria-labelledby="faq-heading">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" type="button" aria-expanded="false">What time is check-in and check-out?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-answer"><p>Check-in is from 14:00 and check-out is until 12:00. Early check-in and late check-out are subject to availability - please contact reception in advance.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" type="button" aria-expanded="false">What is the cancellation policy?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-answer"><p>You can cancel free of charge up to 48 hours before your check-in date. Cancellations made within 48 hours may be charged the first night.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" type="button" aria-expanded="false">Is breakfast included?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-answer"><p>Breakfast is included with Deluxe rooms and Suites, and can be added to Standard rooms at reception.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" type="button" aria-expanded="false">Do you offer parking and wifi?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-answer"><p>Yes. Secure on-site parking with valet service and free high-speed wifi are available to all guests.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" type="button" aria-expanded="false">How do I book a room?<span class="faq-icon" aria-hidden="true">+</span></button>
+        <div class="faq-answer"><p>Use the Book a Room page to choose your dates and room type, or call reception at +20 3 123 4567 at any hour.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer-name">Alexandria Celefi Hotel</p>
+    <p>123 Corniche Road, Alexandria, Egypt</p>
+    <p><a href="contact.html">Contact us</a> | <a href="register.html">Book a room</a></p>
+  </footer>
 </body>
 </html>
