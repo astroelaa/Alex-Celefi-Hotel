@@ -1243,3 +1243,19 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.2; }
   .hero { min-height: min(78vh, 600px); padding: 72px 20px 88px; }
   .navbar { min-height: 64px; }
 }
+
+/* Glassy + classy: tasteful glassmorphism */
+.navbar { background: rgba(13, 27, 42, 0.72); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); border-bottom: 1px solid rgba(212, 175, 55, 0.28); box-shadow: 0 8px 32px rgba(10, 20, 35, 0.18); }
+.navbar.scrolled { background: rgba(13, 27, 42, 0.88); }
+.booking-bar { background: rgba(255, 252, 247, 0.78); -webkit-backdrop-filter: blur(20px) saturate(150%); backdrop-filter: blur(20px) saturate(150%); border: 1px solid rgba(255, 255, 255, 0.65); border-radius: 16px; box-shadow: 0 24px 60px rgba(10, 25, 45, 0.28); overflow: hidden; }
+.booking-bar .field { background: transparent; }
+.hero .lead, .hero-date { text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45); }
+.testimonials, .offers { border-radius: 20px; padding-left: 40px; padding-right: 40px; background-size: cover; background-position: center; box-shadow: 0 24px 60px rgba(10, 25, 45, 0.22); }
+.testimonials { background-image: linear-gradient(rgba(10, 25, 45, 0.62), rgba(10, 25, 45, 0.62)), url("https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=1600&auto=format&fit=crop"); }
+.offers { background-image: linear-gradient(rgba(10, 25, 45, 0.58), rgba(10, 25, 45, 0.58)), url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1600&auto=format&fit=crop"); }
+.testimonials h2, .offers h2 { color: #ffffff; }
+.testimonials .eyebrow, .offers .eyebrow { color: #e8c97a; }
+.testimonial-card, .offer-card, .explore-card { background: rgba(255, 252, 247, 0.80); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); border: 1px solid rgba(255, 255, 255, 0.60); border-radius: 14px; box-shadow: 0 16px 40px rgba(10, 25, 45, 0.20); transition: transform 0.35s ease, box-shadow 0.35s ease; }
+.testimonial-card:hover, .offer-card:hover, .room-card:hover, .amenity-card:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(10, 25, 45, 0.26); }
+.room-card, .amenity-card { border: 1px solid rgba(201, 162, 39, 0.22); border-radius: 14px; overflow: hidden; transition: transform 0.35s ease, box-shadow 0.35s ease; }
+@media (max-width: 768px) { .testimonials, .offers { padding-left: 20px; padding-right: 20px; border-radius: 14px; } }
