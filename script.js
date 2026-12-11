@@ -328,3 +328,14 @@ document.addEventListener("DOMContentLoaded", function () {
     field.addEventListener("change", checkAvailability);
   });
 });
+
+
+document.addEventListener("DOMContentLoaded", function () {
+  var navbar = document.querySelector(".navbar");
+  if (!navbar) return;
+  function onScroll() {
+    navbar.classList.toggle("scrolled", window.scrollY > 40);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+});
