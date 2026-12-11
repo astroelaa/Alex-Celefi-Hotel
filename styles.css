@@ -1054,3 +1054,127 @@ section { margin-bottom: 3.5rem; }
   .card { padding: 1.8rem 1.3rem; }
   .hero { min-height: 62vh; padding: 3.5rem 1.4rem; }
 }
+
+
+/* Cinematic luxury redesign (Aman / Ritz-Carlton pattern) */
+:root {
+  --navy: #10222f;
+  --sand: #efe6d8;
+  --cream: #f7f2ea;
+  --gold: #b08d4f;
+  --gold-light: #cdb083;
+}
+
+body {
+  font-family: Inter, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 300;
+  line-height: 1.8;
+  background: var(--cream);
+}
+
+h1, h2, h3, .brand, .footer .footer-name {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+}
+
+.hero {
+  min-height: 86vh;
+  border-radius: 0;
+  margin: -3.5rem calc(50% - 50vw) 0;
+  padding: 6rem 2rem 7rem;
+}
+
+.hero::before {
+  background-image: url("https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=2000&auto=format&fit=crop");
+}
+
+.hero::after {
+  background: linear-gradient(180deg, rgba(16,34,47,0.35), rgba(16,34,47,0.72));
+}
+
+.hero h1 { max-width: 820px; font-size: clamp(2.8rem, 6vw, 5rem); }
+.hero .lead { font-size: 1.2rem; letter-spacing: 0.02em; }
+
+.booking-bar {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  max-width: 980px;
+  margin: -3.2rem auto 3.5rem;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 50px rgba(16,34,47,0.18);
+}
+
+.booking-bar .field {
+  padding: 1.1rem 1.3rem;
+  border-right: 1px solid var(--line);
+}
+
+.booking-bar label {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.35rem;
+}
+
+.booking-bar input, .booking-bar select {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: var(--navy);
+  padding: 0.2rem 0;
+}
+
+.booking-bar input:focus, .booking-bar select:focus { outline: none; }
+
+.booking-bar .check-btn {
+  border: none;
+  border-radius: 0;
+  min-height: 100%;
+  width: 100%;
+}
+
+.reserve-btn {
+  border: 1px solid var(--gold);
+  padding: 0.55rem 1.4rem;
+  border-radius: 999px;
+  color: var(--gold-light) !important;
+}
+
+.reserve-btn::after { display: none; }
+.reserve-btn:hover { background: var(--gold); color: var(--navy) !important; }
+
+.experience {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 3.5rem;
+  align-items: center;
+  margin: 4rem 0;
+}
+
+.experience img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  box-shadow: var(--shadow);
+}
+
+.experience .eyebrow { text-align: left; }
+
+.room-card, .amenity-card, .testimonial-card, .explore-card, .card {
+  border-radius: 4px;
+}
+
+.room-card img { aspect-ratio: 3 / 2; }
+
+@media (max-width: 820px) {
+  .booking-bar { grid-template-columns: 1fr 1fr; margin-top: -2rem; }
+  .booking-bar .field { border-bottom: 1px solid var(--line); }
+  .experience { grid-template-columns: 1fr; gap: 1.8rem; }
+  .hero { min-height: 72vh; }
+}
