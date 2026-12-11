@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account - Alexandria Celefi Hotel</title>
+<meta name="description" content="Your Alexandria Celefi Hotel account and bookings.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="navbar"><a class="brand" href="index.html"><img class="brand-logo" src="logo.jpg" alt="Alexandria Celefi Hotel logo">Alexandria Celefi Hotel</a><button class="menu-toggle" aria-label="Toggle navigation">Menu</button><nav class="nav-links" aria-label="Main navigation"><a href="index.html">Home</a><a href="aboutpage.html">About</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a><a class="reserve-btn" href="register.html">Reserve</a></nav></header>
+<main class="container">
+<section>
+<div class="auth-card reveal" style="max-width:640px">
+<div class="section-heading"><p class="eyebrow">My account</p><h2>Welcome, <span id="accountName">Guest</span></h2></div>
+<p><strong>Email:</strong> <span id="accountEmail"></span></p>
+<p id="accountMode"></p>
+<h3>My bookings</h3>
+<ul id="accountBookings"></ul>
+<p><a class="btn" href="register.html">Book another stay</a> <button class="btn" id="logoutBtn" type="button">Log out</button></p>
+</div>
+</section>
+</main>
+<footer class="site-footer"><p class="footer-name">Alexandria Celefi Hotel</p><p>123 Corniche Road, Alexandria, Egypt</p><nav aria-label="Footer"><a href="rooms.html">Rooms</a> <a href="dining.html">Dining</a> <a href="offers.html">Offers</a> <a href="contact.html">Contact</a></nav></footer>
+<script src="script.js"></script>
+</body>
+</html>
