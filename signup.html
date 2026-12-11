@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up - Alexandria Celefi Hotel</title>
+<meta name="description" content="Create your Alexandria Celefi Hotel account.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="navbar"><a class="brand" href="index.html"><img class="brand-logo" src="logo.jpg" alt="Alexandria Celefi Hotel logo">Alexandria Celefi Hotel</a><button class="menu-toggle" aria-label="Toggle navigation">Menu</button><nav class="nav-links" aria-label="Main navigation"><a href="index.html">Home</a><a href="aboutpage.html">About</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a><a class="reserve-btn" href="register.html">Reserve</a></nav></header>
+<main class="container">
+<section>
+<div class="auth-card reveal">
+<div class="section-heading"><p class="eyebrow">Join us</p><h2>Sign Up</h2></div>
+<form id="signup-form">
+<label for="signupName">Full name</label>
+<input id="signupName" type="text" required autocomplete="name" placeholder="Your full name">
+<label for="signupEmail">Email</label>
+<input id="signupEmail" type="email" required autocomplete="email" placeholder="you@example.com">
+<label for="signupPassword">Password (at least 8 characters)</label>
+<input id="signupPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="Choose a password">
+<p id="authError" role="alert"></p>
+<button class="btn" type="submit" style="width:100%">Create account</button>
+</form>
+<p style="text-align:center">Already have an account? <a href="login.html">Log in</a></p>
+<p style="text-align:center;font-size:.85rem">Passwords are hashed, never stored in plain text. When the hotel API is unreachable, sign-up works in clearly labelled demo mode in this browser.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer"><p class="footer-name">Alexandria Celefi Hotel</p><p>123 Corniche Road, Alexandria, Egypt</p><nav aria-label="Footer"><a href="rooms.html">Rooms</a> <a href="dining.html">Dining</a> <a href="offers.html">Offers</a> <a href="contact.html">Contact</a> <a href="login.html">Login</a></nav></footer>
+<script src="script.js"></script>
+</body>
+</html>
