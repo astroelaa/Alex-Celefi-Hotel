@@ -1436,3 +1436,4 @@ main > section:first-child { padding-top: 40px; }
 
 
 section:has(.explore-card) .section-heading p:not(.eyebrow) { color: #f3ead8 !important; }
+section:has(>.explore-grid)>.section-heading>p:not(.eyebrow){color:#f3ead8!important;}
