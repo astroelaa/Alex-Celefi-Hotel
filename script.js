@@ -358,3 +358,14 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 });
+
+document.addEventListener("DOMContentLoaded", function () {
+  var nav = document.querySelector(".navbar nav");
+  if (nav && !nav.querySelector(".reserve-btn")) {
+    var reserve = document.createElement("a");
+    reserve.href = "register.html";
+    reserve.className = "reserve-btn";
+    reserve.textContent = "Reserve";
+    nav.appendChild(reserve);
+  }
+});
