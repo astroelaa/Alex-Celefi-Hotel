@@ -157,3 +157,16 @@ This repository is production-shaped, but a real hotel deployment still needs ac
 |-- docker-compose.yml
 `-- .env.example
 ```
+
+## Photography credits
+
+Professional hotel photography is served from the Unsplash CDN (https://unsplash.com) and used under the Unsplash licence. Photographs used on the site:
+
+- Suite with sea view (hero): https://images.unsplash.com/photo-1582719478250-c89cae4dc85b
+- Standard room: https://images.unsplash.com/photo-1611892440504-42a792e24d32
+- Deluxe room: https://images.unsplash.com/photo-1590490360182-c33d57733427
+- Pool: https://images.unsplash.com/photo-1520250497591-112f2f40a3f4
+- Dining: https://images.unsplash.com/photo-1414235077428-338989a2e8c0
+- Spa: https://images.unsplash.com/photo-1544161515-4ab6ce6db874
+
+The hotel logo (logo.jpg) and the original room photographs (room.jpg, roomfancy.jpg) are kept in the repository root.
