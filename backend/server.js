@@ -270,7 +270,7 @@ app.get("/api/admin/bookings", requireAdmin, async (req, res, next) => {
   }
 });
 
-app.use((req, res) => {
+require('./features').registerFeatures(app, pool); app.use((req, res) => {
   res.status(404).json({ error: "Not found" });
 });
 
