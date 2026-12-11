@@ -588,3 +588,54 @@ document.addEventListener("DOMContentLoaded", function () {
     panel.querySelector(".chat-form").addEventListener("submit", function (e) { e.preventDefault(); var v = input.value.trim(); if (!v) return; input.value = ""; handle(v); });
   }
 })();
+
+/* Checkout: Card (Stripe) or Crypto, demo-mode when unavailable */
+document.addEventListener("DOMContentLoaded", function () {
+  if (!/(register|account)\.html$/.test(window.location.pathname)) return;
+  var footer = document.querySelector("footer");
+  if (!footer || document.getElementById("checkout")) return;
+  var API = window.CELEFI_API_BASE || "http://localhost:3000";
+  var bookings = JSON.parse(localStorage.getItem("celefi_bookings") || "[]");
+  var last = bookings[bookings.length - 1] || {};
+  var reference = last.reference || last.bookingReference || "";
+  var total = last.total || last.totalPrice || "";
+  var sec = document.createElement("section");
+  sec.id = "checkout"; sec.className = "container";
+  sec.innerHTML = '<div class="auth-card" style="max-width:640px"><div class="section-heading"><p class="eyebrow">Payment</p><h2>Checkout</h2></div>' +
+    '<p id="checkoutSummary">' + (reference ? "Booking " + reference + (total ? " - total $" + total : "") : "Complete a booking above, then pay here by card or crypto.") + "</p>" +
+    '<label for="checkoutReference">Booking reference</label><input id="checkoutReference" value="' + reference + '" placeholder="CLF-XXXXXX">' +
+    '<div style="display:flex;gap:10px;margin:16px 0"><button class="btn" id="payCardBtn" type="button">Pay by card (Stripe)</button><button class="btn" id="payCryptoBtn" type="button">Pay with crypto</button></div>' +
+    '<div id="cryptoBox" style="display:none"><p id="cryptoInfo">Loading wallet details...</p><button class="btn" id="copyWalletBtn" type="button">Copy wallet address</button>' +
+    '<label for="txHash">Transaction hash</label><input id="txHash" placeholder="0x...">' +
+    '<button class="btn" id="submitTxBtn" type="button" style="margin-top:10px">Submit transaction</button></div>' +
+    '<p id="checkoutMsg" aria-live="polite"></p></div>';
+  footer.parentNode.insertBefore(sec, footer);
+  var msg = sec.querySelector("#checkoutMsg");
+  function ref() { return sec.querySelector("#checkoutReference").value.trim(); }
+  sec.querySelector("#payCardBtn").addEventListener("click", function () {
+    if (!ref()) { msg.textContent = "Please enter your booking reference first."; return; }
+    fetch(API + "/api/payments/stripe/create-checkout-session", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookingReference: ref() }) })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || "Stripe unavailable"); return d; }); })
+      .then(function (d) { if (d.url) window.location.href = d.url; })
+      .catch(function (e) { msg.textContent = "Card payment is in demo mode: " + e.message + ". No payment was taken. Live payments need the hotel Stripe account keys on the server."; });
+  });
+  var wallet = "";
+  sec.querySelector("#payCryptoBtn").addEventListener("click", function () {
+    sec.querySelector("#cryptoBox").style.display = "block";
+    fetch(API + "/api/payments/crypto/info").then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || "Crypto unavailable"); return d; }); })
+      .then(function (d) { wallet = d.walletAddress; sec.querySelector("#cryptoInfo").textContent = "Send USDT on " + d.network + " to: " + wallet; })
+      .catch(function (e) { sec.querySelector("#cryptoInfo").textContent = "Crypto payment is in demo mode: " + e.message + ". No wallet is configured yet."; });
+  });
+  sec.querySelector("#copyWalletBtn").addEventListener("click", function () {
+    if (wallet && navigator.clipboard) navigator.clipboard.writeText(wallet).then(function () { msg.textContent = "Wallet address copied."; });
+    else msg.textContent = "No wallet address configured yet.";
+  });
+  sec.querySelector("#submitTxBtn").addEventListener("click", function () {
+    var tx = sec.querySelector("#txHash").value.trim();
+    if (!ref() || !tx) { msg.textContent = "Please enter the booking reference and transaction hash."; return; }
+    fetch(API + "/api/payments/crypto/submit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bookingReference: ref(), txHash: tx }) })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || "Submit failed"); return d; }); })
+      .then(function () { msg.textContent = "Transaction recorded as pending verification. Thank you."; })
+      .catch(function (e) { msg.textContent = "Demo mode: transaction noted locally only (" + e.message + ")."; localStorage.setItem("celefi_crypto_tx", tx); });
+  });
+});
