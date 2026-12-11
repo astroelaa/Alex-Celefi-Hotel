@@ -485,7 +485,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (list) list.innerHTML = bookings.length ? bookings.map(function (b) { return "<li>" + (b.reference || b.bookingReference || "Booking") + " - " + (b.roomType || "") + " - " + (b.checkIn || "") + " to " + (b.checkOut || "") + "</li>"; }).join("") : "<li>No bookings yet.</li>";
       var outBtn = document.getElementById("logoutBtn"); if (outBtn) outBtn.addEventListener("click", logout);
     }
-    if (/(^\/|index\.html)$/.test(window.location.pathname) && footer) {
+    if (/(index\.html|\/)$/.test(window.location.pathname) && footer) {
       var sec = document.createElement("section");
       sec.className = "container";
       sec.innerHTML = '<div class="section-heading"><p class="eyebrow">Guest reviews</p><h2>Reviews</h2></div><div class="reviews-grid" id="reviewsList"></div>' +
