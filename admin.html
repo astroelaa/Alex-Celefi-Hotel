@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Alexandria Celefi Hotel</title>
+  <meta name="description" content="Admin dashboard for Alexandria Celefi Hotel bookings.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="logo.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+  <style>
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.4rem; margin-bottom: 2rem; }
+    .stat-card { background: #fff; border: 1px solid #e5dcc8; border-top: 4px solid #c9a227; border-radius: 14px; box-shadow: 0 4px 16px rgba(15,30,46,.08); padding: 1.5rem; text-align: center; }
+    .stat-value { font-size: 2.2rem; font-weight: 700; color: #0f1e2e; }
+    .stat-label { color: #5d6d7a; text-transform: uppercase; letter-spacing: .08em; font-size: .85rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { padding: .8rem 1rem; border-bottom: 1px solid #e5dcc8; text-align: left; white-space: nowrap; }
+    th { background: #0f1e2e; color: #f3ead2; letter-spacing: .04em; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="index.html" aria-label="Alexandria Celefi Hotel home">
+      <img class="brand-logo" src="logo.jpg" alt="Alexandria Celefi Hotel logo">
+      <span>Alexandria Celefi Hotel</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">&#9776;</button>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="aboutpage.html">About</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+      <a href="register.html">Book a Room</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="section-heading">
+      <p class="eyebrow">Hotel management</p>
+      <h1>Admin Dashboard</h1>
+      <p class="lead">Bookings, revenue and occupancy from the booking API.</p>
+    </div>
+
+    <section class="card" aria-labelledby="token-heading">
+      <h2 id="token-heading">Admin Access</h2>
+      <p>Enter the admin token configured on the API server (ADMIN_TOKEN). It is kept only in this browser tab session (sessionStorage) and sent as a request header.</p>
+      <form id="token-form" class="booking-form">
+        <div class="form-group">
+          <label for="adminToken">Admin Token</label>
+          <input type="password" id="adminToken" autocomplete="off" placeholder="Enter admin token" required>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="submit-btn" aria-label="Load bookings">Load Bookings</button>
+        </div>
+        <p id="adminError" class="form-error" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="stats-grid" aria-label="Booking statistics">
+      <div class="stat-card"><div class="stat-value" id="statTotal">-</div><div class="stat-label">Total Bookings</div></div>
+      <div class="stat-card"><div class="stat-value" id="statRevenue">-</div><div class="stat-label">Revenue (USD)</div></div>
+      <div class="stat-card"><div class="stat-value" id="statOccupancy">-</div><div class="stat-label">Active Bookings</div></div>
+    </section>
+
+    <section class="card" aria-labelledby="bookings-heading">
+      <h2 id="bookings-heading">All Bookings</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Reference</th><th>Guest</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Guests</th><th>Total</th><th>Status</th><th>Action</th></tr>
+          </thead>
+          <tbody id="bookingsBody">
+            <tr><td colspan="9">Enter the admin token to load bookings.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer-name">Alexandria Celefi Hotel</p>
+    <p>123 Corniche Road, Alexandria, Egypt</p>
+  </footer>
+
+  <script>
+    var API_BASE = window.CELEFI_API_BASE || 'http://localhost:3000';
+    var tokenInput = document.getElementById('adminToken');
+    var errorBox = document.getElementById('adminError');
+    tokenInput.value = sessionStorage.getItem('celefi_admin_token') || '';
+
+    function adminHeaders() {
+      return { 'x-admin-token': sessionStorage.getItem('celefi_admin_token') || '' };
+    }
+
+    async function loadBookings() {
+      errorBox.textContent = '';
+      try {
+        var response = await fetch(API_BASE + '/api/admin/bookings', { headers: adminHeaders() });
+        if (response.status === 401) throw new Error('Unauthorized: check the admin token.');
+        if (!response.ok) throw new Error('API returned ' + response.status);
+        var bookings = await response.json();
+        render(bookings);
+      } catch (error) {
+        errorBox.textContent = 'Could not load bookings: ' + error.message +
+          ' Make sure the API is running at ' + API_BASE + '.';
+      }
+    }
+
+    function render(bookings) {
+      var active = bookings.filter(function (b) { return b.status !== 'cancelled'; });
+      var revenue = active.reduce(function (sum, b) { return sum + Number(b.total_price || 0); }, 0);
+      document.getElementById('statTotal').textContent = bookings.length;
+      document.getElementById('statRevenue').textContent = '$' + revenue.toFixed(0);
+      document.getElementById('statOccupancy').textContent = active.length;
+      var body = document.getElementById('bookingsBody');
+      body.textContent = '';
+      if (!bookings.length) {
+        body.innerHTML = '<tr><td colspan="9">No bookings yet.</td></tr>';
+        return;
+      }
+      bookings.forEach(function (booking) {
+        var row = document.createElement('tr');
+        [booking.booking_reference, booking.full_name, booking.room_type,
+         String(booking.check_in).slice(0, 10), String(booking.check_out).slice(0, 10),
+         booking.guests_count, '$' + Number(booking.total_price).toFixed(0), booking.status
+        ].forEach(function (value) {
+          var cell = document.createElement('td');
+          cell.textContent = value;
+          row.appendChild(cell);
+        });
+        var actionCell = document.createElement('td');
+        if (booking.status !== 'cancelled') {
+          var cancel = document.createElement('button');
+          cancel.type = 'button';
+          cancel.className = 'btn btn-dark';
+          cancel.textContent = 'Cancel';
+          cancel.setAttribute('aria-label', 'Cancel booking ' + booking.booking_reference);
+          cancel.addEventListener('click', async function () {
+            await fetch(API_BASE + '/api/bookings/' + encodeURIComponent(booking.booking_reference),
+              { method: 'DELETE', headers: adminHeaders() });
+            loadBookings();
+          });
+          actionCell.appendChild(cancel);
+        }
+        row.appendChild(actionCell);
+        body.appendChild(row);
+      });
+    }
+
+    document.getElementById('token-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      sessionStorage.setItem('celefi_admin_token', tokenInput.value.trim());
+      loadBookings();
+    });
+
+    if (tokenInput.value) loadBookings();
+  </script>
+</body>
+</html>
