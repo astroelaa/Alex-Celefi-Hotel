@@ -684,3 +684,21 @@ document.addEventListener("DOMContentLoaded", function () {
     paint();
   }
 });
+
+/* Booking guest-detail validation (capture, before submit handler) */
+document.addEventListener('submit', function (e) {
+  if (!e.target || e.target.id !== 'booking-form') return;
+  var n = document.getElementById('fullName'), m = document.getElementById('email'), p = document.getElementById('phone'), err = document.getElementById('formError');
+  var bad = !n.value.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m.value.trim()) || !p.value.trim();
+  if (bad) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (err) err.textContent = 'Please enter your full name, a valid email address and a phone number.';
+  }
+}, true);
+/* Friendlier demo-mode wording */
+new MutationObserver(function () {
+  document.querySelectorAll('#checkoutMsg, #cryptoMsg').forEach(function (el) {
+    if (el.textContent.indexOf('Failed to fetch') !== -1) el.textContent = el.textContent.replace('Failed to fetch', 'booking API unreachable');
+  });
+}).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
