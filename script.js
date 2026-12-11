@@ -339,3 +339,22 @@ document.addEventListener("DOMContentLoaded", function () {
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 });
+
+
+(function loadFonts() {
+  var link = document.createElement("link");
+  link.rel = "stylesheet";
+  link.href = "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:wght@400;500;600&display=swap";
+  document.head.appendChild(link);
+})();
+
+document.addEventListener("DOMContentLoaded", function () {
+  var params = new URLSearchParams(window.location.search);
+  ["checkIn", "checkOut", "guests"].forEach(function (name) {
+    var field = document.getElementById(name);
+    if (field && params.get(name)) {
+      field.value = params.get(name);
+      field.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+  });
+});
