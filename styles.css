@@ -1435,3 +1435,4 @@ main > section:first-child { padding-top: 40px; }
 .bg-section .explore-card p, .bg-section .card p, .bg-section article p { color: #33404d; }
 
 
+section:has(.explore-card) .section-heading p:not(.eyebrow) { color: #f3ead8 !important; }
