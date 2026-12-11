@@ -1421,3 +1421,12 @@ main section:has(#reviewsList) h2 { font-size: 28px; color: #10222f; }
 #reviewsList > p { text-align: center; font-family: "Playfair Display", Georgia, serif; font-style: italic; font-size: 16px; color: #5d6d7a; padding: 12px 0 4px; }
 main h1 { font-size: clamp(1.9rem, 3.4vw, 2.5rem); }
 #checkout .btn { padding: 10px 24px; min-height: 42px; font-size: 12px; letter-spacing: 0.16em; }
+
+/* Test fixes: contrast, spacing, confirmation */
+.bg-section > .container > p { color: #f3ead8; max-width: 640px; }
+.explore-card { text-align: left; }
+.container { padding-top: 28px; }
+main > section:first-child { padding-top: 40px; }
+#confirmation, .price-summary, #priceSummary, #availabilityMessage { font-weight: 400; font-size: 14px; line-height: 1.65; padding: 16px 20px; }
+#confirmation strong { font-weight: 600; }
+.my-booking { font-size: 14px; font-weight: 400; }
