@@ -1,178 +1,115 @@
-<html>
-    <head>
-        <title>Alexandria Celefi Hotel - Room Booking</title>
-        <style>
-            body {
-                font-family: 'Georgia', serif;
-                background-color: #fdfcf8;
-                margin: 0;
-                padding: 0;
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                height: 100vh;
-                box-sizing: border-box;
-                color: #333;
-            }
-    
-            .container {
-                background-color: #fff;
-                padding: 30px;
-                border-radius: 15px;
-                width: 100%;
-                max-width: 450px;
-                border: 3px solid gold;
-                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-                text-align: center;
-            }
-    
-            h1 {
-                font-size: 28px;
-                color: gold;
-            }
-    
-            .welcome-message {
-                font-size: 18px;
-                color: #555;
-                margin-bottom: 20px;
-            }
-    
-            table {
-                width: 100%;
-                margin: 0 auto;
-                border-spacing: 10px;
-            }
-    
-            td {
-                text-align: left;
-                padding: 5px;
-            }
-    
-            label {
-                font-weight: bold;
-                color: black;
-            }
-    
-            input {
-                padding: 10px;
-                font-size: 15px;
-                border: 1px solid gold;
-                border-radius: 5px;
-                width: 100%;
-                box-sizing: border-box;
-                background-color: #f9f6f1;
-            }
-    
-            input:focus {
-                outline: none;
-                border-color: #333;
-            }
-    
-            button {
-                background-color: gold;
-                color: black;
-                border: none;
-                padding: 12px;
-                font-size: 16px;
-                font-weight: bold;
-                border-radius: 5px;
-                cursor: pointer;
-                transition: background-color 0.3s ease, transform 0.2s ease;
-            }
-    
-            button:hover {
-                background-color: #f8d878;
-                transform: scale(1.05);
-            }
-    
-            .confirmation-message {
-                margin-top: 20px;
-                padding: 15px;
-                background-color: #fdf3e1;
-                border: 2px solid gold;
-                text-align: center;
-                color: #333;
-                border-radius: 10px;
-                font-size: 18px;
-            }
-    
-            .back-button {
-                margin-top: 20px;
-                display: block;
-                background-color: black;
-                color: gold;
-                font-size: 16px;
-                text-align: center;
-                padding: 10px;
-                border-radius: 5px;
-                text-decoration: none;
-                transition: background-color 0.3s ease;
-            }
-    
-            .back-button:hover {
-                background-color: #333;
-            }
-        </style>
-    </head>
-    <body>
-        <div class="container">
-            <h1>Room Booking</h1>
-            <p class="welcome-message">Welcome to our Celefi Hotel! You can book a room now and enjoy luxury. </p>
-            
-            <form id="bookingForm">
-                <table>
-                    <tr>
-                        <td><label for="name">Name:</label></td>
-                        <td><input type="text" id="name" required></td>
-                    </tr>
-                    <tr>
-                        <td><label for="roomNumber">Room Number:</label></td>
-                        <td><input type="text" id="roomNumber" required></td> 
-                    </tr>
-                    <tr>
-                        <td><label for="dateOfBooking">Date of Booking:</label></td>
-                        <td><input type="date" id="dateOfBooking" required></td>
-                    </tr>
-                    <tr>
-                        <td><label for="dateOfLeaving">Date of Leaving:</label></td>
-                        <td><input type="date" id="dateOfLeaving" required></td>
-                    </tr>
-                </table>
-                <button type="submit">Book Room</button>
-            </form>
-    
-            <p id="confirmingMessage" class="confirmation-message"></p>
-               
-            <a href="index.html" class="back-button">Back to Home</a>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Room - Alexandria Celefi Hotel</title>
+  <meta name="description" content="Book a room at Alexandria Celefi Hotel in Alexandria, Egypt. Standard, Deluxe and Suite rooms with live price calculation.">
+  <meta property="og:title" content="Book a Room - Alexandria Celefi Hotel">
+  <meta property="og:description" content="Reserve your stay on the Alexandria Corniche: Standard $120, Deluxe $200, Suite $350 per night.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://astroelaa.github.io/Alex-Celefi-Hotel/register.html">
+  <meta property="og:image" content="https://astroelaa.github.io/Alex-Celefi-Hotel/room.jpg">
+  <link rel="icon" href="logo.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="index.html" aria-label="Alexandria Celefi Hotel home">
+      <img class="brand-logo" src="logo.jpg" alt="Alexandria Celefi Hotel logo">
+      <span>Alexandria Celefi Hotel</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">&#9776;</button>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="aboutpage.html">About</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+      <a href="register.html">Book a Room</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card reveal">
+      <p class="eyebrow center">Reservations</p>
+      <h1 class="center">Room Booking</h1>
+      <p class="lead center">We are delighted to host you. Please fill in your details below.</p>
+
+      <form id="booking-form" class="booking-form" novalidate>
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required autocomplete="name">
         </div>
-    
-        <script>
-            document.getElementById('bookingForm').addEventListener('submit', function(event) {
-                event.preventDefault();
-                
-                const name = document.getElementById('name').value;
-                const roomNumber = parseInt(document.getElementById('roomNumber').value, 10); // Room number 
-                const dateOfBooking = new Date(document.getElementById('dateOfBooking').value);
-                const dateOfLeaving = new Date(document.getElementById('dateOfLeaving').value);
-                
-                // Calculate the total number of nights
-                const totalNights = (dateOfLeaving - dateOfBooking) / (1000 * 3600 * 24);
-                    
-                // Validate room number
-                if (isNaN(roomNumber) || roomNumber < 1) {
-                    document.getElementById('confirmingMessage').innerText = 'Please enter a valid positive room number.';
-                    return;
-                }
-    
-                // Validate dates
-                if (dateOfLeaving <= dateOfBooking) {
-                    document.getElementById('confirmingMessage').innerText = 'Date of leaving must be later than the date of booking.';
-                    return;
-                }
-                 // Calculate the total price based on nights
-                 const totalPrice = totalNights <= 4? 1000:500*totalNights;
-                // Display confirmation message
-                document.getElementById('confirmingMessage').innerText=`Room ${roomNumber} has been booked for ${name} from ${dateOfBooking.toLocaleDateString()} to ${dateOfLeaving.toLocaleDateString()}.Total price: ${totalPrice} EGP.`;
-            });
-        </script>
-    </body>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email" required autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required autocomplete="tel">
+        </div>
+        <div class="form-group">
+          <label for="checkIn">Check-in Date</label>
+          <input type="date" id="checkIn" name="checkIn" required>
+        </div>
+        <div class="form-group">
+          <label for="checkOut">Check-out Date</label>
+          <input type="date" id="checkOut" name="checkOut" required>
+        </div>
+        <div class="form-group">
+          <label for="roomType">Room Type</label>
+          <select id="roomType" name="roomType" required>
+            <option value="Standard">Standard Room - $120/night</option>
+            <option value="Deluxe">Deluxe Room - $200/night</option>
+            <option value="Suite">Suite - $350/night</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="guests">Number of Guests</label>
+          <select id="guests" name="guests" required>
+            <option value="1">1 Guest</option>
+            <option value="2" selected>2 Guests</option>
+            <option value="3">3 Guests</option>
+            <option value="4">4 Guests</option>
+            <option value="5">5 Guests</option>
+            <option value="6">6 Guests</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="specialRequests">Special Requests (optional)</label>
+          <textarea id="specialRequests" name="specialRequests" rows="3" placeholder="Sea view, extra bed, early check-in..."></textarea>
+        </div>
+
+        <p id="availabilityMessage" class="price-summary" role="status"></p>
+        <p id="priceSummary" class="price-summary" role="status"></p>
+        <p id="formError" class="form-error" role="alert"></p>
+
+        <div class="form-actions">
+          <button type="submit" class="submit-btn" aria-label="Submit booking">Book Now</button>
+        </div>
+        <p id="confirmation" role="status"></p>
+      </form>
+
+      <p class="center">
+        <a class="back-link" href="index.html">Back to Home</a>
+      </p>
+    </section>
+
+    <section aria-labelledby="my-bookings-heading">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Your reservations</p>
+        <h2 id="my-bookings-heading">My Bookings</h2>
+        <p class="lead">Bookings you make here are saved in this browser as a front-end demo store; production uses the booking API and PostgreSQL database.</p>
+      </div>
+      <div id="myBookingsList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer-name">Alexandria Celefi Hotel</p>
+    <p>123 Corniche Road, Alexandria, Egypt</p>
+    <p><a href="contact.html">Contact us</a> | <a href="register.html">Book a room</a></p>
+  </footer>
+</body>
+</html>
